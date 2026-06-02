@@ -1,0 +1,18 @@
+name: Production Pipeline
+'on':
+  push:
+    branches:
+    - main
+jobs:
+  build-and-test-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Source Checkout
+      uses: actions/checkout@v4
+    - name: Build Environment
+      uses: actions/setup-node@v4
+      with:
+        node-version: Node 20.x
+      run: npm install && npm run build
+    - name: Testing Suite
+      run: npm test
